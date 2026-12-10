@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyTower 1.21.11 - RTX 3060 60 FPS Live Gameplay Showcase</title>
+  <style>
+    :root {
+      --bg: #F4F4F6;
+      --card: #FFFFFF;
+      --text: #111111;
+      --muted: #666666;
+      --border: #E5E7EB;
+      --accent: #111111;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+      display: grid;
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .video-box video {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      background: #000000;
+      border: 1px solid var(--border);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .metric {
+      background: #FAFAFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .metric span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .metric strong {
+      font-size: 15px;
+      color: var(--text);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .chapters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+    }
+    .chapter-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      background: #FAFAFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .chapter-btn:hover {
+      background: #FFFFFF;
+      border-color: #111111;
+    }
+    .ch-time {
+      flex: 0 0 auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: #111111;
+      color: #FFFFFF;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .ch-body strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .ch-body small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .shot-card {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FAFAFB;
+    }
+    .shot-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .shot-card figcaption {
+      padding: 10px 12px;
+    }
+    .shot-card figcaption strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .shot-card figcaption span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .webp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .webp-row img {
+      max-width: 480px;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FAFAFB;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+    .shot-card.hidden {
+      display: none;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 1120px;
+      width: 100%;
+      padding: 16px;
+    }
+    .lb-panel img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .lb-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .lb-foot strong {
+      display: block;
+      font-size: 14px;
+    }
+    .lb-foot span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <header>
+        <div>
+          <h1>SkyTower 1.21.11 - Video & Ảnh Gameplay Trực Tiếp (RTX 3060)</h1>
+          <p class="sub">Quay trực tiếp trong game bằng NVIDIA GeForce RTX 3060 (OpenGL + h264_nvenc 60 FPS + Âm thanh OpenAL 48 kHz Stereo).</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="media/skytower_gpu_gameplay_60fps.mp4" download>Tải Video MP4 (30.4 MB)</a>
+          <a class="btn" href="media/skytower_gpu_gameplay_60fps.mp4" target="_blank" rel="noopener">Mở Trực Tiếp MP4</a>
+        </div>
+      </header>
+      <div class="video-box" style="margin-top: 16px;">
+        <video id="player" controls playsinline preload="metadata" poster="media/poster.png" src="media/skytower_gpu_gameplay_60fps.mp4"></video>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>GPU Render</span><strong>NVIDIA RTX 3060 (335 MiB VRAM)</strong></div>
+        <div class="metric"><span>Luồng Video</span><strong>1280x720 @ 60 FPS (h264_nvenc)</strong></div>
+        <div class="metric"><span>Thời Lượng & Dung Lượng</span><strong>02:23 / 30.42 MB</strong></div>
+        <div class="metric"><span>Máy Chủ & Client</span><strong>Purpur 1.21.11 + Font Pixel VN 1:1 + Pack 3D</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mốc Thời Gian Gameplay (Bấm Để Nhảy Nhanh)</h2>
+      <div class="chapters">
+        <button class="chapter-btn" type="button" onclick="seekTo(0.0)"><span class="ch-time">00:00</span><span class="ch-body"><strong>CHƯƠNG 1 | THÁNH ĐỊA SPAWN V11</strong><small>Nội Thất 3D Chi Tiết &amp; Cổng Xoay Khởi Nguyên 23x23</small></span></button><button class="chapter-btn" type="button" onclick="seekTo(21.1)"><span class="ch-time">00:21</span><span class="ch-body"><strong>CHƯƠNG 2 | 20 TẦNG HẦM NGỤC ĐỘC BẢN</strong><small>20 Kiến Trúc Riêng Biệt, Nội Thất 3D &amp; Đại Boss Leo Tháp</small></span></button><button class="chapter-btn" type="button" onclick="seekTo(49.0)"><span class="ch-time">00:49</span><span class="ch-body"><strong>CHƯƠNG 3 | 200 THẺ BÀI ROGUELIKE</strong><small>Thẻ Tarot Phóng Lớn, Đổi Từng Thẻ &amp; 50 Công Thức Dung Hợp</small></span></button><button class="chapter-btn" type="button" onclick="seekTo(66.8)"><span class="ch-time">01:07</span><span class="ch-body"><strong>CHƯƠNG 4 | VŨ KHÍ, 80 PET 3D &amp; HEXOCRATES</strong><small>Lore Phân Trang 3 Trang Phím F, Rương 2D &amp; Túi Mảnh Ghép</small></span></button><button class="chapter-btn" type="button" onclick="seekTo(96.0)"><span class="ch-time">01:36</span><span class="ch-body"><strong>CHƯƠNG 5 | NÔNG TRANG SKYBLOCK 3D</strong><small>Trồng Cây 3D CustomCrops, Kho Tích Lũy &amp; 4 Cửa Hàng Thương Nhân</small></span></button><button class="chapter-btn" type="button" onclick="seekTo(117.5)"><span class="ch-time">01:58</span><span class="ch-body"><strong>CHƯƠNG 6 | TỔ ĐỘI, KOTH 6 MAP &amp; RANK 1V1</strong><small>6 Map Fantasy, Cầu 6 Màu Nhặt B Đè A &amp; Kho Đội</small></span></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ảnh Chụp Thực Tế Trong Game (82 Ảnh - RTX 3060)</h2>
+      <div class="filter-bar" role="tablist" aria-label="Lọc nhóm ảnh">
+        <button class="filter-btn active" type="button" onclick="filterShots('all', this)">Tất Cả (82)</button>
+        <button class="filter-btn" type="button" onclick="filterShots('world', this)">Spawn, 20 Tầng &amp; Đảo (16)</button>
+        <button class="filter-btn" type="button" onclick="filterShots('ui', this)">200 Thẻ, 80 Pet, Vũ Khí &amp; Shop (26)</button>
+        <button class="filter-btn" type="button" onclick="filterShots('dialogs', this)">7 Native Dialogs 1.21.11 (7)</button>
+        <button class="filter-btn" type="button" onclick="filterShots('pvp', this)">Tổ Đội, Chiếm Đài &amp; 1v1 (9)</button>
+        <button class="filter-btn" type="button" onclick="filterShots('gameplay', this)">Boss, Rương &amp; Finale (4)</button>
+        <button class="filter-btn" type="button" onclick="filterShots('playtest', this)">Hành Trình Tân Thủ S1-S20 (20)</button>
+      </div>
+      <div class="shots-grid">
+        <figure class="shot-card" data-cat="world"><a href="media/shot_01_spawn_citadel.png" onclick="openLightbox(event, this)" data-title="1. Thánh Địa Spawn V11 &amp; Nội Thất 3D Chi Tiết" data-cap="Toàn cảnh Spawn V11 phủ đầy 2 cánh Đông - Tây bằng Phố Chợ, Lò Rèn, Thánh Điện Pet, Thư Viện Thẻ, Kênh Cá Koi, 13 NPC và hơn 1.100 vật thể nội thất 3D."><img src="media/shot_01_spawn_citadel.png" alt="1. Thánh Địa Spawn V11 &amp; Nội Thất 3D Chi Tiết" loading="lazy"></a><figcaption><strong>1. Thánh Địa Spawn V11 &amp; Nội Thất 3D Chi Tiết</strong><span>Toàn cảnh Spawn V11 phủ đầy 2 cánh Đông - Tây bằng Phố Chợ, Lò Rèn, Thánh Điện Pet, Thư Viện Thẻ, Kênh Cá Koi, 13 NPC và hơn 1.100 vật thể nội thất 3D.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_origin_gate_vortex.png" onclick="openLightbox(event, this)" data-title="2. Cổng Xoay Khởi Nguyên 23x23 &amp; Bậc Thang Thông Thoáng" data-cap="Bậc thang dẫn thẳng vào lòng Cổng Xoay 23x23 không vật cản; bước vào trong cổng tự động mở Dialog chọn tầng."><img src="media/shot_origin_gate_vortex.png" alt="2. Cổng Xoay Khởi Nguyên 23x23 &amp; Bậc Thang Thông Thoáng" loading="lazy"></a><figcaption><strong>2. Cổng Xoay Khởi Nguyên 23x23 &amp; Bậc Thang Thông Thoáng</strong><span>Bậc thang dẫn thẳng vào lòng Cổng Xoay 23x23 không vật cản; bước vào trong cổng tự động mở Dialog chọn tầng.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_spawn_aerial_overview.png" onclick="openLightbox(event, this)" data-title="3. Toàn Cảnh Spawn V11 Từ Trên Cao &amp; 4 Đảo Phù Du" data-cap="Góc nhìn trên cao xác nhận phủ kín công trình 2 cánh Đông - Tây, kênh nước, 4 cầu đảo phụ và Tháp Khởi Nguyên."><img src="media/shot_spawn_aerial_overview.png" alt="3. Toàn Cảnh Spawn V11 Từ Trên Cao &amp; 4 Đảo Phù Du" loading="lazy"></a><figcaption><strong>3. Toàn Cảnh Spawn V11 Từ Trên Cao &amp; 4 Đảo Phù Du</strong><span>Góc nhìn trên cao xác nhận phủ kín công trình 2 cánh Đông - Tây, kênh nước, 4 cầu đảo phụ và Tháp Khởi Nguyên.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_spawn_west_pantheon.png" onclick="openLightbox(event, this)" data-title="4. Khu Tây Spawn: Điện Vinh Danh, Lò Rèn &amp; Thư Viện Thẻ" data-cap="3 Tượng Quán Quân Pantheon (bấm mở /bxh gui), Lò Rèn Vũ Khí, Thánh Điện Linh Thú và Thư Viện 200 Thẻ Bài trang trí nội thất 3D."><img src="media/shot_spawn_west_pantheon.png" alt="4. Khu Tây Spawn: Điện Vinh Danh, Lò Rèn &amp; Thư Viện Thẻ" loading="lazy"></a><figcaption><strong>4. Khu Tây Spawn: Điện Vinh Danh, Lò Rèn &amp; Thư Viện Thẻ</strong><span>3 Tượng Quán Quân Pantheon (bấm mở /bxh gui), Lò Rèn Vũ Khí, Thánh Điện Linh Thú và Thư Viện 200 Thẻ Bài trang trí nội thất 3D.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_spawn_east_market.png" onclick="openLightbox(event, this)" data-title="5. Khu Đông Spawn: Phố Chợ, Tiệm Vật Phẩm &amp; Đền HexoCrates" data-cap="Gian hàng Nông Sản, Hạt Giống, 18 Vật Phẩm Hầm Ngục, Pháp Sư Chúc Phúc và Đền Quay Rương 4 trụ có đèn lồng và bàn quầy 3D."><img src="media/shot_spawn_east_market.png" alt="5. Khu Đông Spawn: Phố Chợ, Tiệm Vật Phẩm &amp; Đền HexoCrates" loading="lazy"></a><figcaption><strong>5. Khu Đông Spawn: Phố Chợ, Tiệm Vật Phẩm &amp; Đền HexoCrates</strong><span>Gian hàng Nông Sản, Hạt Giống, 18 Vật Phẩm Hầm Ngục, Pháp Sư Chúc Phúc và Đền Quay Rương 4 trụ có đèn lồng và bàn quầy 3D.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_02_tower_dungeon_3d.png" onclick="openLightbox(event, this)" data-title="6. Hầm Ngục Tầng 1: Phế Tích Cổ Thạch (Nhiều Phòng &amp; Nội Thất 3D)" data-cap="Thiết kế nhiều phòng nối tiếp trực quan cùng cột đá cổ, thùng gỗ, lò than 3D, Quái 3D ModelEngine và BossBar tiến độ."><img src="media/shot_02_tower_dungeon_3d.png" alt="6. Hầm Ngục Tầng 1: Phế Tích Cổ Thạch (Nhiều Phòng &amp; Nội Thất 3D)" loading="lazy"></a><figcaption><strong>6. Hầm Ngục Tầng 1: Phế Tích Cổ Thạch (Nhiều Phòng &amp; Nội Thất 3D)</strong><span>Thiết kế nhiều phòng nối tiếp trực quan cùng cột đá cổ, thùng gỗ, lò than 3D, Quái 3D ModelEngine và BossBar tiến độ.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_treasure_hunter_beacons.png" onclick="openLightbox(event, this)" data-title="7. Kích Hoạt Thẻ Thợ Săn Kho Báu (Soi 5 Rương Gần Nhất)" data-cap="Dùng Thẻ Thợ Săn Kho Báu trong Hầm Ngục dựng 5 cột ánh sáng vàng kèm nhãn [KHO BÁU #1..5] định vị 5 Rương Kho Báu gần nhất."><img src="media/shot_treasure_hunter_beacons.png" alt="7. Kích Hoạt Thẻ Thợ Săn Kho Báu (Soi 5 Rương Gần Nhất)" loading="lazy"></a><figcaption><strong>7. Kích Hoạt Thẻ Thợ Săn Kho Báu (Soi 5 Rương Gần Nhất)</strong><span>Dùng Thẻ Thợ Săn Kho Báu trong Hầm Ngục dựng 5 cột ánh sáng vàng kèm nhãn [KHO BÁU #1..5] định vị 5 Rương Kho Báu gần nhất.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_tower_biome2_ice.png" onclick="openLightbox(event, this)" data-title="8. Hầm Ngục Tầng 6: Hầm Băng Tuyết Cổ Đại" data-cap="Kiến trúc băng tinh thể đa phòng với cầu băng, nội thất 3D nổi trên sàn và độ khó thăng tầng tăng dốc."><img src="media/shot_tower_biome2_ice.png" alt="8. Hầm Ngục Tầng 6: Hầm Băng Tuyết Cổ Đại" loading="lazy"></a><figcaption><strong>8. Hầm Ngục Tầng 6: Hầm Băng Tuyết Cổ Đại</strong><span>Kiến trúc băng tinh thể đa phòng với cầu băng, nội thất 3D nổi trên sàn và độ khó thăng tầng tăng dốc.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_tower_f4_library.png" onclick="openLightbox(event, this)" data-title="9. Hầm Ngục Tầng 4: Đại Thư Viện Cổ Ngữ Đa Tầng" data-cap="Kiến trúc thư viện Gothic 3 tầng với kệ sách 3D, bàn phù phép, đèn chùm treo cao và hành lang vòm đá riêng biệt."><img src="media/shot_tower_f4_library.png" alt="9. Hầm Ngục Tầng 4: Đại Thư Viện Cổ Ngữ Đa Tầng" loading="lazy"></a><figcaption><strong>9. Hầm Ngục Tầng 4: Đại Thư Viện Cổ Ngữ Đa Tầng</strong><span>Kiến trúc thư viện Gothic 3 tầng với kệ sách 3D, bàn phù phép, đèn chùm treo cao và hành lang vòm đá riêng biệt.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_tower_f5_venice.png" onclick="openLightbox(event, this)" data-title="10. Hầm Ngục Tầng 5: Đền Kênh Đào Thủy Tinh" data-cap="Không gian kênh đào xanh ngọc với cầu vòm kính, đèn lồng mặt nước và bố cục phòng khác biệt hoàn toàn các tầng khác."><img src="media/shot_tower_f5_venice.png" alt="10. Hầm Ngục Tầng 5: Đền Kênh Đào Thủy Tinh" loading="lazy"></a><figcaption><strong>10. Hầm Ngục Tầng 5: Đền Kênh Đào Thủy Tinh</strong><span>Không gian kênh đào xanh ngọc với cầu vòm kính, đèn lồng mặt nước và bố cục phòng khác biệt hoàn toàn các tầng khác.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_tower_f8_amethyst.png" onclick="openLightbox(event, this)" data-title="11. Hầm Ngục Tầng 8: Hang Thạch Anh Tím Cộng Hưởng" data-cap="Phòng khám phá tinh thể thạch anh tím đa cao độ với lối rẽ rộng, rương báu và quái Tinh Anh 3D."><img src="media/shot_tower_f8_amethyst.png" alt="11. Hầm Ngục Tầng 8: Hang Thạch Anh Tím Cộng Hưởng" loading="lazy"></a><figcaption><strong>11. Hầm Ngục Tầng 8: Hang Thạch Anh Tím Cộng Hưởng</strong><span>Phòng khám phá tinh thể thạch anh tím đa cao độ với lối rẽ rộng, rương báu và quái Tinh Anh 3D.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_tower_biome3_magma.png" onclick="openLightbox(event, this)" data-title="12. Hầm Ngục Tầng 13: Lò Luyện Hắc Hỏa Dung Nham" data-cap="Không gian lò luyện đá đen - dung nham treo xích, cầu treo qua hồ nham thạch dẫn thẳng tới Phòng Thánh Cuối Tầng."><img src="media/shot_tower_biome3_magma.png" alt="12. Hầm Ngục Tầng 13: Lò Luyện Hắc Hỏa Dung Nham" loading="lazy"></a><figcaption><strong>12. Hầm Ngục Tầng 13: Lò Luyện Hắc Hỏa Dung Nham</strong><span>Không gian lò luyện đá đen - dung nham treo xích, cầu treo qua hồ nham thạch dẫn thẳng tới Phòng Thánh Cuối Tầng.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_tower_biome4_void.png" onclick="openLightbox(event, this)" data-title="13. Hầm Ngục Tầng 17: Thánh Địa Tinh Tú Hư Không" data-cap="Kiến trúc End Stone - Thạch Anh - Đá Bầu Trời cùng đảo nổi và Quái Tinh Anh cấp cao."><img src="media/shot_tower_biome4_void.png" alt="13. Hầm Ngục Tầng 17: Thánh Địa Tinh Tú Hư Không" loading="lazy"></a><figcaption><strong>13. Hầm Ngục Tầng 17: Thánh Địa Tinh Tú Hư Không</strong><span>Kiến trúc End Stone - Thạch Anh - Đá Bầu Trời cùng đảo nổi và Quái Tinh Anh cấp cao.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_dungeon_final_sanctum.png" onclick="openLightbox(event, this)" data-title="14. Phòng Thánh Cuối Tầng: Cổng Xoay 9x9 Nổi Trọn &amp; NPC Đổi Nguyên Liệu" data-cap="Cuối mỗi tầng đặt sẵn Cổng Xoay 9x9 nổi 100% trên nền sàn trong khung vòm đá không tụt đất, kèm nền khảm, đèn chùm và Thương Nhân Nguyên Liệu Tháp."><img src="media/shot_dungeon_final_sanctum.png" alt="14. Phòng Thánh Cuối Tầng: Cổng Xoay 9x9 Nổi Trọn &amp; NPC Đổi Nguyên Liệu" loading="lazy"></a><figcaption><strong>14. Phòng Thánh Cuối Tầng: Cổng Xoay 9x9 Nổi Trọn &amp; NPC Đổi Nguyên Liệu</strong><span>Cuối mỗi tầng đặt sẵn Cổng Xoay 9x9 nổi 100% trên nền sàn trong khung vòm đá không tụt đất, kèm nền khảm, đèn chùm và Thương Nhân Nguyên Liệu Tháp.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_skyblock_homestead_v2.png" onclick="openLightbox(event, this)" data-title="15. Đảo Nông Trang Skyblock 55x42x55 V11" data-cap="Nhà nông trại mái cong, Cối Xay Gió, guồng nước cạnh thác hồ Koi, Nhà Kính 3D và hoàn toàn không có oregen."><img src="media/shot_skyblock_homestead_v2.png" alt="15. Đảo Nông Trang Skyblock 55x42x55 V11" loading="lazy"></a><figcaption><strong>15. Đảo Nông Trang Skyblock 55x42x55 V11</strong><span>Nhà nông trại mái cong, Cối Xay Gió, guồng nước cạnh thác hồ Koi, Nhà Kính 3D và hoàn toàn không có oregen.</span></figcaption></figure><figure class="shot-card" data-cat="world"><a href="media/shot_04_skyblock_3d_crops.png" onclick="openLightbox(event, this)" data-title="16. Gieo &amp; Thu Hoạch Cây 3D CustomCrops Trên Đảo" data-cap="Thuần trồng và thu hoạch nông sản 3D (Bắp Linh Quang, Cà Chua Huyết Ngọc, Dâu Tây, Dứa) đổi Xu mua Chìa quay rương."><img src="media/shot_04_skyblock_3d_crops.png" alt="16. Gieo &amp; Thu Hoạch Cây 3D CustomCrops Trên Đảo" loading="lazy"></a><figcaption><strong>16. Gieo &amp; Thu Hoạch Cây 3D CustomCrops Trên Đảo</strong><span>Thuần trồng và thu hoạch nông sản 3D (Bắp Linh Quang, Cà Chua Huyết Ngọc, Dâu Tây, Dứa) đổi Xu mua Chìa quay rương.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_03_card_draft.png" onclick="openLightbox(event, this)" data-title="17. Dialog 3 Thẻ Tarot: Font Pixel Tiếng Việt Sắc Nét &amp; Chỉ Số Màu Ngữ Nghĩa" data-cap="3 thẻ Tarot phóng lớn dùng font pixel tiếng Việt 1:1 sắc nét, chỉ số tách màu ngữ nghĩa (đỏ nhạt hút máu, cam công, vàng chí mạng) và mô tả trắng trọn vẹn không cắt chữ."><img src="media/shot_03_card_draft.png" alt="17. Dialog 3 Thẻ Tarot: Font Pixel Tiếng Việt Sắc Nét &amp; Chỉ Số Màu Ngữ Nghĩa" loading="lazy"></a><figcaption><strong>17. Dialog 3 Thẻ Tarot: Font Pixel Tiếng Việt Sắc Nét &amp; Chỉ Số Màu Ngữ Nghĩa</strong><span>3 thẻ Tarot phóng lớn dùng font pixel tiếng Việt 1:1 sắc nét, chỉ số tách màu ngữ nghĩa (đỏ nhạt hút máu, cam công, vàng chí mạng) và mô tả trắng trọn vẹn không cắt chữ.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_card_draft_rerolled.png" onclick="openLightbox(event, this)" data-title="18. Đổi Riêng Từng Thẻ Một ([Đổi #1] / [Đổi #2] / [Đổi #3])" data-cap="Mỗi thẻ có nút đổi độc lập bằng Xu giữ nguyên 2 thẻ còn lại, cập nhật giá đổi kế tiếp trực tiếp trên Dialog."><img src="media/shot_card_draft_rerolled.png" alt="18. Đổi Riêng Từng Thẻ Một ([Đổi #1] / [Đổi #2] / [Đổi #3])" loading="lazy"></a><figcaption><strong>18. Đổi Riêng Từng Thẻ Một ([Đổi #1] / [Đổi #2] / [Đổi #3])</strong><span>Mỗi thẻ có nút đổi độc lập bằng Xu giữ nguyên 2 thẻ còn lại, cập nhật giá đổi kế tiếp trực tiếp trên Dialog.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_card_tome_main_gui.png" onclick="openLightbox(event, this)" data-title="19. Sổ Thẻ Đã Chọn &amp; Mốc Hệ 5/10/20 (/thap sothe)" data-cap="Theo dõi toàn bộ thẻ cộng dồn đã sở hữu và tiến độ kích hoạt cộng hưởng 4 Hệ Đỏ, Lam, Lục, Vàng."><img src="media/shot_card_tome_main_gui.png" alt="19. Sổ Thẻ Đã Chọn &amp; Mốc Hệ 5/10/20 (/thap sothe)" loading="lazy"></a><figcaption><strong>19. Sổ Thẻ Đã Chọn &amp; Mốc Hệ 5/10/20 (/thap sothe)</strong><span>Theo dõi toàn bộ thẻ cộng dồn đã sở hữu và tiến độ kích hoạt cộng hưởng 4 Hệ Đỏ, Lam, Lục, Vàng.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_card_tome_gui.png" onclick="openLightbox(event, this)" data-title="20. Sổ Tay 50 Công Thức Dung Hợp (/thap dunghop)" data-cap="50 công thức Dung Hợp sắp xếp ưu tiên từ Đủ 2/2 lên đầu, hiển thị rõ [ĐÃ CÓ] / [CHƯA CÓ] và bấm mở thẳng Chọn Thẻ khi có lượt chờ."><img src="media/shot_card_tome_gui.png" alt="20. Sổ Tay 50 Công Thức Dung Hợp (/thap dunghop)" loading="lazy"></a><figcaption><strong>20. Sổ Tay 50 Công Thức Dung Hợp (/thap dunghop)</strong><span>50 công thức Dung Hợp sắp xếp ưu tiên từ Đủ 2/2 lên đầu, hiển thị rõ [ĐÃ CÓ] / [CHƯA CÓ] và bấm mở thẳng Chọn Thẻ khi có lượt chờ.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_tower_hub_5row.png" onclick="openLightbox(event, this)" data-title="21. Trung Tâm Chọn Tầng Tháp 5 Hàng (/thap)" data-cap="Giao diện tối obsidian tương phản cao hiển thị tầng đã mở, Bảo Hộ Tân Thủ Tầng 1-3 và điều kiện qua Cổng Cuối Tầng."><img src="media/shot_tower_hub_5row.png" alt="21. Trung Tâm Chọn Tầng Tháp 5 Hàng (/thap)" loading="lazy"></a><figcaption><strong>21. Trung Tâm Chọn Tầng Tháp 5 Hàng (/thap)</strong><span>Giao diện tối obsidian tương phản cao hiển thị tầng đã mở, Bảo Hộ Tân Thủ Tầng 1-3 và điều kiện qua Cổng Cuối Tầng.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_portal_floor_dialog.png" onclick="openLightbox(event, this)" data-title="22. Dialog Chọn Tầng Khi Bước Vào Cổng Xoay" data-cap="Native Dialog 1.21.11 chỉ hiển thị tầng đã mở khóa (ẩn hoàn toàn tầng bị khóa), kèm nút Vào Lại Tầng Gần Nhất và Vào Tầng Cao Nhất."><img src="media/shot_portal_floor_dialog.png" alt="22. Dialog Chọn Tầng Khi Bước Vào Cổng Xoay" loading="lazy"></a><figcaption><strong>22. Dialog Chọn Tầng Khi Bước Vào Cổng Xoay</strong><span>Native Dialog 1.21.11 chỉ hiển thị tầng đã mở khóa (ẩn hoàn toàn tầng bị khóa), kèm nút Vào Lại Tầng Gần Nhất và Vào Tầng Cao Nhất.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_native_dialog_1_21_11.png" onclick="openLightbox(event, this)" data-title="23. Native Mojang Dialog 1.21.11 (/thap dialog)" data-cap="Bảng Gọn 1.21.11 với Crest Banner tùy biến, nút 9-slice ánh vàng, dấu phẩy thập phân tiếng Việt và bố cục 3 cột cân đối."><img src="media/shot_native_dialog_1_21_11.png" alt="23. Native Mojang Dialog 1.21.11 (/thap dialog)" loading="lazy"></a><figcaption><strong>23. Native Mojang Dialog 1.21.11 (/thap dialog)</strong><span>Bảng Gọn 1.21.11 với Crest Banner tùy biến, nút 9-slice ánh vàng, dấu phẩy thập phân tiếng Việt và bố cục 3 cột cân đối.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_bxh_gui.png" onclick="openLightbox(event, this)" data-title="24. Bảng Xếp Hạng Dạng Giao Diện Hình (/bxh gui)" data-cap="4 tab Top Leo Tháp, Top Cấp Tháp, Top Nông Phu và Top Lôi Đài 1v1; bấm trực tiếp 3 Tượng Quán Quân tại Spawn để mở."><img src="media/shot_bxh_gui.png" alt="24. Bảng Xếp Hạng Dạng Giao Diện Hình (/bxh gui)" loading="lazy"></a><figcaption><strong>24. Bảng Xếp Hạng Dạng Giao Diện Hình (/bxh gui)</strong><span>4 tab Top Leo Tháp, Top Cấp Tháp, Top Nông Phu và Top Lôi Đài 1v1; bấm trực tiếp 3 Tượng Quán Quân tại Spawn để mở.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_camnang_chest_gui.png" onclick="openLightbox(event, this)" data-title="25. Cẩm Nang Tân Thủ 4 Bước Dạng Rương (/camnang)" data-cap="Bản dự phòng Rương nâng cấp đồng bộ chuẩn Option B theo đúng thứ tự Bước 1 -&gt; Bước 4 cho mọi phiên bản client."><img src="media/shot_camnang_chest_gui.png" alt="25. Cẩm Nang Tân Thủ 4 Bước Dạng Rương (/camnang)" loading="lazy"></a><figcaption><strong>25. Cẩm Nang Tân Thủ 4 Bước Dạng Rương (/camnang)</strong><span>Bản dự phòng Rương nâng cấp đồng bộ chuẩn Option B theo đúng thứ tự Bước 1 -&gt; Bước 4 cho mọi phiên bản client.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_jellytutorial_7steps.png" onclick="openLightbox(event, this)" data-title="26. Hướng Dẫn Tân Thủ 7 Bước &amp; Hành Trình Vô Hạn (JellyTutorial)" data-cap="Chuột phải Đại Sứ Hướng Dẫn hoàn thành Bước 1 trực tiếp, tự đồng bộ tiến độ với SkyTowerCore và mở Hành Trình Vô Hạn không giới hạn cấp."><img src="media/shot_jellytutorial_7steps.png" alt="26. Hướng Dẫn Tân Thủ 7 Bước &amp; Hành Trình Vô Hạn (JellyTutorial)" loading="lazy"></a><figcaption><strong>26. Hướng Dẫn Tân Thủ 7 Bước &amp; Hành Trình Vô Hạn (JellyTutorial)</strong><span>Chuột phải Đại Sứ Hướng Dẫn hoàn thành Bước 1 trực tiếp, tự đồng bộ tiến độ với SkyTowerCore và mở Hành Trình Vô Hạn không giới hạn cấp.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_weapon_lore_page1.png" onclick="openLightbox(event, this)" data-title="27. Vũ Khí Cố Định Trang 1/3: Chỉ Số &amp; Tiến Hóa (/vukhi)" data-cap="Lore vũ khí rút gọn còn 5-6 dòng, bấm F hoặc Shift+Click để chuyển Trang 1/3 -&gt; 2/3 -&gt; 3/3, bảo vệ tuyệt đối không rơi hay vứt."><img src="media/shot_weapon_lore_page1.png" alt="27. Vũ Khí Cố Định Trang 1/3: Chỉ Số &amp; Tiến Hóa (/vukhi)" loading="lazy"></a><figcaption><strong>27. Vũ Khí Cố Định Trang 1/3: Chỉ Số &amp; Tiến Hóa (/vukhi)</strong><span>Lore vũ khí rút gọn còn 5-6 dòng, bấm F hoặc Shift+Click để chuyển Trang 1/3 -&gt; 2/3 -&gt; 3/3, bảo vệ tuyệt đối không rơi hay vứt.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_weapon_gem_socket.png" onclick="openLightbox(event, this)" data-title="28. Vũ Khí Cố Định Trang 2/3: Khảm 6 Ô Ngọc &amp; Ghép 2-&gt;1" data-cap="Khảm tối đa 6 ô Ngọc, ghép 2 viên cùng loại cùng cấp lên cấp mới và hiển thị số cấp bằng tiếng Việt thuần."><img src="media/shot_weapon_gem_socket.png" alt="28. Vũ Khí Cố Định Trang 2/3: Khảm 6 Ô Ngọc &amp; Ghép 2-&gt;1" loading="lazy"></a><figcaption><strong>28. Vũ Khí Cố Định Trang 2/3: Khảm 6 Ô Ngọc &amp; Ghép 2-&gt;1</strong><span>Khảm tối đa 6 ô Ngọc, ghép 2 viên cùng loại cùng cấp lên cấp mới và hiển thị số cấp bằng tiếng Việt thuần.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_weapon_lore_page3.png" onclick="openLightbox(event, this)" data-title="29. Vũ Khí Cố Định Trang 3/3: Cộng Hưởng Hệ &amp; Kỹ Năng VFX" data-cap="Tổng hợp mốc cộng hưởng 4 Hệ, danh sách kỹ năng VFX kích hoạt khi đánh quái và hướng dẫn Shift + Phải gắn Ngọc nhanh."><img src="media/shot_weapon_lore_page3.png" alt="29. Vũ Khí Cố Định Trang 3/3: Cộng Hưởng Hệ &amp; Kỹ Năng VFX" loading="lazy"></a><figcaption><strong>29. Vũ Khí Cố Định Trang 3/3: Cộng Hưởng Hệ &amp; Kỹ Năng VFX</strong><span>Tổng hợp mốc cộng hưởng 4 Hệ, danh sách kỹ năng VFX kích hoạt khi đánh quái và hướng dẫn Shift + Phải gắn Ngọc nhanh.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_fate_charms_gui.png" onclick="openLightbox(event, this)" data-title="30. Bùa Vận Mệnh 3 Ô Phụ Kiện (/bua)" data-cap="3 Bùa Vận Mệnh tăng May Mắn Thẻ Huyền Thoại, giảm giá Xu đổi thẻ và tự cập nhật bộ thẻ chưa đổi khi thay Bùa."><img src="media/shot_fate_charms_gui.png" alt="30. Bùa Vận Mệnh 3 Ô Phụ Kiện (/bua)" loading="lazy"></a><figcaption><strong>30. Bùa Vận Mệnh 3 Ô Phụ Kiện (/bua)</strong><span>3 Bùa Vận Mệnh tăng May Mắn Thẻ Huyền Thoại, giảm giá Xu đổi thẻ và tự cập nhật bộ thẻ chưa đổi khi thay Bùa.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_pet_5slot_gui.png" onclick="openLightbox(event, this)" data-title="31. Giao Diện 5 Ô Pet Bay Theo &amp; Kho 80 Linh Thú (/pet)" data-cap="Trang bị 5/5 Linh Thú dạng Head 3D (Chủ Động tấn công &amp; Bị Động buff chỉ số), hỗ trợ đổi nhanh 1 chạm và cầu nối Túi Mảnh 5/5."><img src="media/shot_pet_5slot_gui.png" alt="31. Giao Diện 5 Ô Pet Bay Theo &amp; Kho 80 Linh Thú (/pet)" loading="lazy"></a><figcaption><strong>31. Giao Diện 5 Ô Pet Bay Theo &amp; Kho 80 Linh Thú (/pet)</strong><span>Trang bị 5/5 Linh Thú dạng Head 3D (Chủ Động tấn công &amp; Bị Động buff chỉ số), hỗ trợ đổi nhanh 1 chạm và cầu nối Túi Mảnh 5/5.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_pet_fusion_gui.png" onclick="openLightbox(event, this)" data-title="32. Đài Dung Hợp Linh Thú (80 Pet: 55 Gốc + 25 Dung Hợp)" data-cap="Dung hợp 2 Pet Gốc thành 25 Linh Thú Dung Hợp kế thừa cấp độ và có hào quang 3D trên đầu."><img src="media/shot_pet_fusion_gui.png" alt="32. Đài Dung Hợp Linh Thú (80 Pet: 55 Gốc + 25 Dung Hợp)" loading="lazy"></a><figcaption><strong>32. Đài Dung Hợp Linh Thú (80 Pet: 55 Gốc + 25 Dung Hợp)</strong><span>Dung hợp 2 Pet Gốc thành 25 Linh Thú Dung Hợp kế thừa cấp độ và có hào quang 3D trên đầu.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_05_shard_bag.png" onclick="openLightbox(event, this)" data-title="33. Túi Mảnh Ghép Đồ 2D Pixel-Art (/tuimanh)" data-cap="Hiển thị 4/5 chưa đủ vs 5/5 sẵn sàng ghép kèm chỉ số Cấp 1 rõ ràng bằng bộ icon 2D pixel-art sắc nét."><img src="media/shot_05_shard_bag.png" alt="33. Túi Mảnh Ghép Đồ 2D Pixel-Art (/tuimanh)" loading="lazy"></a><figcaption><strong>33. Túi Mảnh Ghép Đồ 2D Pixel-Art (/tuimanh)</strong><span>Hiển thị 4/5 chưa đủ vs 5/5 sẵn sàng ghép kèm chỉ số Cấp 1 rõ ràng bằng bộ icon 2D pixel-art sắc nét.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_shard_confirm_gui.png" onclick="openLightbox(event, this)" data-title="34. Xác Nhận Ghép Mảnh: [Ghép 1 Cái] / [Ghép Tất Cả]" data-cap="2 nút Ghép 1 Cái và Ghép Tất Cả hoạt động trực tiếp trên cả Mảnh Ngọc, Mảnh Pet và Mảnh Bùa."><img src="media/shot_shard_confirm_gui.png" alt="34. Xác Nhận Ghép Mảnh: [Ghép 1 Cái] / [Ghép Tất Cả]" loading="lazy"></a><figcaption><strong>34. Xác Nhận Ghép Mảnh: [Ghép 1 Cái] / [Ghép Tất Cả]</strong><span>2 nút Ghép 1 Cái và Ghép Tất Cả hoạt động trực tiếp trên cả Mảnh Ngọc, Mảnh Pet và Mảnh Bùa.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_hexocrates_preview_vi.png" onclick="openLightbox(event, this)" data-title="35. HexoCrates: Tự Ẩn Scoreboard &amp; Icon 2D Riêng Từng Mảnh" data-cap="Tự động ẩn TAB Scoreboard khi mở Rương, hiển thị trọn vẹn icon pixel-art 2D riêng của 55/55 Mảnh Pet, Mảnh Ngọc, Bùa và tiếng Việt có dấu 100%."><img src="media/shot_hexocrates_preview_vi.png" alt="35. HexoCrates: Tự Ẩn Scoreboard &amp; Icon 2D Riêng Từng Mảnh" loading="lazy"></a><figcaption><strong>35. HexoCrates: Tự Ẩn Scoreboard &amp; Icon 2D Riêng Từng Mảnh</strong><span>Tự động ẩn TAB Scoreboard khi mở Rương, hiển thị trọn vẹn icon pixel-art 2D riêng của 55/55 Mảnh Pet, Mảnh Ngọc, Bùa và tiếng Việt có dấu 100%.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_material_exchange_gui.png" onclick="openLightbox(event, this)" data-title="36. Thương Nhân Nguyên Liệu Tháp (/nguyenlieu)" data-cap="Gộp 4-&gt;1, Tách 1-&gt;4, nút Gộp Thông Minh giữ nguyên dự trữ đổi Chìa Khóa miễn phí và 5 công thức đặc biệt."><img src="media/shot_material_exchange_gui.png" alt="36. Thương Nhân Nguyên Liệu Tháp (/nguyenlieu)" loading="lazy"></a><figcaption><strong>36. Thương Nhân Nguyên Liệu Tháp (/nguyenlieu)</strong><span>Gộp 4-&gt;1, Tách 1-&gt;4, nút Gộp Thông Minh giữ nguyên dự trữ đổi Chìa Khóa miễn phí và 5 công thức đặc biệt.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_afk_farm_gui.png" onclick="openLightbox(event, this)" data-title="37. Kho Tích Lũy Đảo (/afkfarm)" data-cap="Tích lũy Xu cả khi thoát game (giới hạn 20-48 giờ), hiển thị rõ sản lượng Xu/phút với dấu phẩy thập phân và cách tăng bằng Hạt Đặc Sản."><img src="media/shot_afk_farm_gui.png" alt="37. Kho Tích Lũy Đảo (/afkfarm)" loading="lazy"></a><figcaption><strong>37. Kho Tích Lũy Đảo (/afkfarm)</strong><span>Tích lũy Xu cả khi thoát game (giới hạn 20-48 giờ), hiển thị rõ sản lượng Xu/phút với dấu phẩy thập phân và cách tăng bằng Hạt Đặc Sản.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_seed_shop_gui.png" onclick="openLightbox(event, this)" data-title="38. Cửa Hàng Hạt Giống Đặc Sản 3D (/hatgiong)" data-cap="8 loại Hạt Giống Đặc Sản 3D tự gieo lại 100% vĩnh viễn và cộng +0,75 Xu/phút vào Kho Tích Lũy Đảo."><img src="media/shot_seed_shop_gui.png" alt="38. Cửa Hàng Hạt Giống Đặc Sản 3D (/hatgiong)" loading="lazy"></a><figcaption><strong>38. Cửa Hàng Hạt Giống Đặc Sản 3D (/hatgiong)</strong><span>8 loại Hạt Giống Đặc Sản 3D tự gieo lại 100% vĩnh viễn và cộng +0,75 Xu/phút vào Kho Tích Lũy Đảo.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_crop_shop_gui.png" onclick="openLightbox(event, this)" data-title="39. Thu Mua Nông Sản &amp; Đổi Chìa Hoàng Kim (/nongsan)" data-cap="Bán toàn bộ nông sản lấy Xu (tự đưa về Đảo nếu túi trống), đổi Nông Sản Hoàng Kim lấy Chìa Vận Mệnh."><img src="media/shot_crop_shop_gui.png" alt="39. Thu Mua Nông Sản &amp; Đổi Chìa Hoàng Kim (/nongsan)" loading="lazy"></a><figcaption><strong>39. Thu Mua Nông Sản &amp; Đổi Chìa Hoàng Kim (/nongsan)</strong><span>Bán toàn bộ nông sản lấy Xu (tự đưa về Đảo nếu túi trống), đổi Nông Sản Hoàng Kim lấy Chìa Vận Mệnh.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_key_shop_gui.png" onclick="openLightbox(event, this)" data-title="40. Shop Mua Chìa Khóa Mở Rương (/muakey)" data-cap="4 Chìa Khóa ảo pixel-art 2D sắc nét với nút mua x1 / x5, báo rõ số Xu còn thiếu và Shift + Nhấn mở Rương ngay."><img src="media/shot_key_shop_gui.png" alt="40. Shop Mua Chìa Khóa Mở Rương (/muakey)" loading="lazy"></a><figcaption><strong>40. Shop Mua Chìa Khóa Mở Rương (/muakey)</strong><span>4 Chìa Khóa ảo pixel-art 2D sắc nét với nút mua x1 / x5, báo rõ số Xu còn thiếu và Shift + Nhấn mở Rương ngay.</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_consumables_shop.png" onclick="openLightbox(event, this)" data-title="41. Cửa Hàng 18 Đạo Cụ Hầm Ngục (/vatpham)" data-cap="18 vật phẩm dùng 1 lần trong Hầm Ngục (Thẻ Hồi Sinh Tháp, Thẻ Thợ Săn Kho Báu 5 rương, Cuộn Sét, Bình Thánh Thủy...)."><img src="media/shot_consumables_shop.png" alt="41. Cửa Hàng 18 Đạo Cụ Hầm Ngục (/vatpham)" loading="lazy"></a><figcaption><strong>41. Cửa Hàng 18 Đạo Cụ Hầm Ngục (/vatpham)</strong><span>18 vật phẩm dùng 1 lần trong Hầm Ngục (Thẻ Hồi Sinh Tháp, Thẻ Thợ Săn Kho Báu 5 rương, Cuộn Sét, Bình Thánh Thủy...).</span></figcaption></figure><figure class="shot-card" data-cat="ui"><a href="media/shot_buff_mage_shop.png" onclick="openLightbox(event, this)" data-title="42. Pháp Sư Chúc Phúc Chiến Đấu (/buff)" data-cap="6 gói chúc phúc 15 phút cộng dồn tối đa 60 phút tăng Sát Thương, Giáp, Hồi Máu +2,5/giây, Chí Mạng, Hút Máu và Tốc Đánh."><img src="media/shot_buff_mage_shop.png" alt="42. Pháp Sư Chúc Phúc Chiến Đấu (/buff)" loading="lazy"></a><figcaption><strong>42. Pháp Sư Chúc Phúc Chiến Đấu (/buff)</strong><span>6 gói chúc phúc 15 phút cộng dồn tối đa 60 phút tăng Sát Thương, Giáp, Hồi Máu +2,5/giây, Chí Mạng, Hút Máu và Tốc Đánh.</span></figcaption></figure><figure class="shot-card" data-cat="dialogs"><a href="media/dialog_01_beginner_guide.png" onclick="openLightbox(event, this)" data-title="43. Native Dialog 1/7: Cẩm Nang Tân Thủ 4 Bước (/camnang)" data-cap="Hộp thoại 1.21.11 tóm tắt lộ trình 4 bước chơi SkyTower kèm 8 nút bấm mở thẳng từng tính năng mà không cần nhớ lệnh."><img src="media/dialog_01_beginner_guide.png" alt="43. Native Dialog 1/7: Cẩm Nang Tân Thủ 4 Bước (/camnang)" loading="lazy"></a><figcaption><strong>43. Native Dialog 1/7: Cẩm Nang Tân Thủ 4 Bước (/camnang)</strong><span>Hộp thoại 1.21.11 tóm tắt lộ trình 4 bước chơi SkyTower kèm 8 nút bấm mở thẳng từng tính năng mà không cần nhớ lệnh.</span></figcaption></figure><figure class="shot-card" data-cat="dialogs"><a href="media/dialog_02_command_center.png" onclick="openLightbox(event, this)" data-title="44. Native Dialog 2/7: Bảng Điều Khiển Trung Tâm (/skytower dialog)" data-cap="Hiển thị trực quan Tầng, Cấp, Xu, May Mắn, Kiếm Chính Bậc 2, Pet, Kho Tích Lũy và 18 nút truy cập nhanh 3 cột."><img src="media/dialog_02_command_center.png" alt="44. Native Dialog 2/7: Bảng Điều Khiển Trung Tâm (/skytower dialog)" loading="lazy"></a><figcaption><strong>44. Native Dialog 2/7: Bảng Điều Khiển Trung Tâm (/skytower dialog)</strong><span>Hiển thị trực quan Tầng, Cấp, Xu, May Mắn, Kiếm Chính Bậc 2, Pet, Kho Tích Lũy và 18 nút truy cập nhanh 3 cột.</span></figcaption></figure><figure class="shot-card" data-cat="dialogs"><a href="media/dialog_03_portal_floor_select.png" onclick="openLightbox(event, this)" data-title="45. Native Dialog 3/7: Cổng Khởi Nguyên Chọn Tầng (/thap tang)" data-cap="Chỉ hiện các tầng đã mở khóa kèm nút Vào Lại Tầng Gần Nhất, Tầng Cao Nhất và Pháp Sư Chúc Phúc."><img src="media/dialog_03_portal_floor_select.png" alt="45. Native Dialog 3/7: Cổng Khởi Nguyên Chọn Tầng (/thap tang)" loading="lazy"></a><figcaption><strong>45. Native Dialog 3/7: Cổng Khởi Nguyên Chọn Tầng (/thap tang)</strong><span>Chỉ hiện các tầng đã mở khóa kèm nút Vào Lại Tầng Gần Nhất, Tầng Cao Nhất và Pháp Sư Chúc Phúc.</span></figcaption></figure><figure class="shot-card" data-cat="dialogs"><a href="media/dialog_04_card_draft.png" onclick="openLightbox(event, this)" data-title="46. Native Dialog 4/7: Chọn 3 Thẻ Tarot (Pass 14 Mới Nhất)" data-cap="3 lá bài tách biệt hoàn toàn, Cấp 0 -&gt; 1 chuẩn tiếng Việt, chỉ số tô màu ngữ nghĩa, mô tả trắng gọn và nút Đổi riêng từng lá."><img src="media/dialog_04_card_draft.png" alt="46. Native Dialog 4/7: Chọn 3 Thẻ Tarot (Pass 14 Mới Nhất)" loading="lazy"></a><figcaption><strong>46. Native Dialog 4/7: Chọn 3 Thẻ Tarot (Pass 14 Mới Nhất)</strong><span>3 lá bài tách biệt hoàn toàn, Cấp 0 -&gt; 1 chuẩn tiếng Việt, chỉ số tô màu ngữ nghĩa, mô tả trắng gọn và nút Đổi riêng từng lá.</span></figcaption></figure><figure class="shot-card" data-cat="dialogs"><a href="media/dialog_05_party.png" onclick="openLightbox(event, this)" data-title="47. Native Dialog 5/7: Quản Lý Tổ Đội (/todoi dialog)" data-cap="Tạo đội, mời thành viên, mở Kho Tổ Đội, Hòm Thư nhận quà và dịch chuyển tập hợp đồng đội bằng 1 cú bấm."><img src="media/dialog_05_party.png" alt="47. Native Dialog 5/7: Quản Lý Tổ Đội (/todoi dialog)" loading="lazy"></a><figcaption><strong>47. Native Dialog 5/7: Quản Lý Tổ Đội (/todoi dialog)</strong><span>Tạo đội, mời thành viên, mở Kho Tổ Đội, Hòm Thư nhận quà và dịch chuyển tập hợp đồng đội bằng 1 cú bấm.</span></figcaption></figure><figure class="shot-card" data-cat="dialogs"><a href="media/dialog_06_koth.png" onclick="openLightbox(event, this)" data-title="48. Native Dialog 6/7: Chiến Trường Chiếm Đài (/koth dialog)" data-cap="Đếm ngược khung giờ Việt Nam trực tiếp, Giờ Vàng 20:30 thưởng x1,5, xem trước 6 Đấu Trường và 6 Cầu Sức Mạnh."><img src="media/dialog_06_koth.png" alt="48. Native Dialog 6/7: Chiến Trường Chiếm Đài (/koth dialog)" loading="lazy"></a><figcaption><strong>48. Native Dialog 6/7: Chiến Trường Chiếm Đài (/koth dialog)</strong><span>Đếm ngược khung giờ Việt Nam trực tiếp, Giờ Vàng 20:30 thưởng x1,5, xem trước 6 Đấu Trường và 6 Cầu Sức Mạnh.</span></figcaption></figure><figure class="shot-card" data-cat="dialogs"><a href="media/dialog_07_duel_1v1.png" onclick="openLightbox(event, this)" data-title="49. Native Dialog 7/7: Lôi Đài Xếp Hạng 1v1 (/1v1 dialog)" data-cap="Tìm trận Xếp Hạng 8 bậc, thách đấu giao hữu 0% mất đồ và xem bảng thưởng thăng hạng trực tiếp."><img src="media/dialog_07_duel_1v1.png" alt="49. Native Dialog 7/7: Lôi Đài Xếp Hạng 1v1 (/1v1 dialog)" loading="lazy"></a><figcaption><strong>49. Native Dialog 7/7: Lôi Đài Xếp Hạng 1v1 (/1v1 dialog)</strong><span>Tìm trận Xếp Hạng 8 bậc, thách đấu giao hữu 0% mất đồ và xem bảng thưởng thăng hạng trực tiếp.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/shot_party_todoi_dialog.png" onclick="openLightbox(event, this)" data-title="50. Hệ Thống Tổ Đội Toàn Diện (/todoi)" data-cap="Tổ đội tối đa 4 người: Tắt sát thương đồng đội, Hào Quang Cộng Hưởng, Triệu Tập Tổ Đội và Kho Chia Thưởng Chiếm Đài."><img src="media/shot_party_todoi_dialog.png" alt="50. Hệ Thống Tổ Đội Toàn Diện (/todoi)" loading="lazy"></a><figcaption><strong>50. Hệ Thống Tổ Đội Toàn Diện (/todoi)</strong><span>Tổ đội tối đa 4 người: Tắt sát thương đồng đội, Hào Quang Cộng Hưởng, Triệu Tập Tổ Đội và Kho Chia Thưởng Chiếm Đài.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/shot_koth_arena_hill.png" onclick="openLightbox(event, this)" data-title="51. Chiếm Đài Map 1: Thánh Lâm Tinh Linh (Đài Trung Tâm &amp; BossBar)" data-cap="1 trong 6 đấu trường Fantasy tạo tự động trong thế giới world_skytower_arena với BossBar chiếm đài 120 điểm."><img src="media/shot_koth_arena_hill.png" alt="51. Chiếm Đài Map 1: Thánh Lâm Tinh Linh (Đài Trung Tâm &amp; BossBar)" loading="lazy"></a><figcaption><strong>51. Chiếm Đài Map 1: Thánh Lâm Tinh Linh (Đài Trung Tâm &amp; BossBar)</strong><span>1 trong 6 đấu trường Fantasy tạo tự động trong thế giới world_skytower_arena với BossBar chiếm đài 120 điểm.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/shot_koth_orb_overwrite.png" onclick="openLightbox(event, this)" data-title="52. Cơ Chế 6 Cầu Sức Mạnh VFX (Nhặt Cầu B Đè Cầu A)" data-cap="Cầu phát sáng 6 màu tạo hiệu ứng VFX; mỗi người chỉ giữ 1 Cầu và nhặt viên mới sẽ thay thế ngay lập tức."><img src="media/shot_koth_orb_overwrite.png" alt="52. Cơ Chế 6 Cầu Sức Mạnh VFX (Nhặt Cầu B Đè Cầu A)" loading="lazy"></a><figcaption><strong>52. Cơ Chế 6 Cầu Sức Mạnh VFX (Nhặt Cầu B Đè Cầu A)</strong><span>Cầu phát sáng 6 màu tạo hiệu ứng VFX; mỗi người chỉ giữ 1 Cầu và nhặt viên mới sẽ thay thế ngay lập tức.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/shot_koth_arena_dragon.png" onclick="openLightbox(event, this)" data-title="53. Chiếm Đài Map 2: Đấu Trường Hỏa Long (Chủ Đề Fantasy)" data-cap="Đấu trường núi lửa hắc thạch tạo tự động kèm sự kiện phụ Bão Mưa Sao Băng."><img src="media/shot_koth_arena_dragon.png" alt="53. Chiếm Đài Map 2: Đấu Trường Hỏa Long (Chủ Đề Fantasy)" loading="lazy"></a><figcaption><strong>53. Chiếm Đài Map 2: Đấu Trường Hỏa Long (Chủ Đề Fantasy)</strong><span>Đấu trường núi lửa hắc thạch tạo tự động kèm sự kiện phụ Bão Mưa Sao Băng.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/shot_koth_arena_swords.png" onclick="openLightbox(event, this)" data-title="54. Chiếm Đài Map 6: Cổ Chiến Trường Vạn Kiếm" data-cap="Đấu trường kiếm cổ khổng lồ với 6 bệ Cầu Sức Mạnh, bục hồi sinh tổ đội và khóa map chống trùng 1v1."><img src="media/shot_koth_arena_swords.png" alt="54. Chiếm Đài Map 6: Cổ Chiến Trường Vạn Kiếm" loading="lazy"></a><figcaption><strong>54. Chiếm Đài Map 6: Cổ Chiến Trường Vạn Kiếm</strong><span>Đấu trường kiếm cổ khổng lồ với 6 bệ Cầu Sức Mạnh, bục hồi sinh tổ đội và khóa map chống trùng 1v1.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/shot_party_treasury_gui.png" onclick="openLightbox(event, this)" data-title="55. Kho Tổ Đội &amp; Chia Thưởng Theo % Công Trạng (/todoi kho)" data-cap="Quỹ chiến lợi phẩm lưu SQLite hỗ trợ chia Xu &amp; rương tự động theo % Công Trạng kèm nút chat [BẤM NHẬN QUÀ NGAY]."><img src="media/shot_party_treasury_gui.png" alt="55. Kho Tổ Đội &amp; Chia Thưởng Theo % Công Trạng (/todoi kho)" loading="lazy"></a><figcaption><strong>55. Kho Tổ Đội &amp; Chia Thưởng Theo % Công Trạng (/todoi kho)</strong><span>Quỹ chiến lợi phẩm lưu SQLite hỗ trợ chia Xu &amp; rương tự động theo % Công Trạng kèm nút chat [BẤM NHẬN QUÀ NGAY].</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/shot_ranked_1v1_gui.png" onclick="openLightbox(event, this)" data-title="56. Đấu Trường Xếp Hạng 1v1 8 Bậc (/1v1)" data-cap="Ghép trận 1v1 tự né map đang mở Chiếm Đài qua ArenaMapLockRegistry, tính điểm hạng 8 bậc và bảng xếp hạng."><img src="media/shot_ranked_1v1_gui.png" alt="56. Đấu Trường Xếp Hạng 1v1 8 Bậc (/1v1)" loading="lazy"></a><figcaption><strong>56. Đấu Trường Xếp Hạng 1v1 8 Bậc (/1v1)</strong><span>Ghép trận 1v1 tự né map đang mở Chiếm Đài qua ArenaMapLockRegistry, tính điểm hạng 8 bậc và bảng xếp hạng.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/dialog_08_koth_no_wallhack.png" onclick="openLightbox(event, this)" data-title="57. Kiểm Chứng 2 Người Chơi KoTH: Tầm Nhìn Sạch Không Wallhack" data-cap="Kiểm thử trực tiếp 2 người chơi thật xác nhận không có hiệu ứng phát sáng xuyên tường gây lộ vị trí."><img src="media/dialog_08_koth_no_wallhack.png" alt="57. Kiểm Chứng 2 Người Chơi KoTH: Tầm Nhìn Sạch Không Wallhack" loading="lazy"></a><figcaption><strong>57. Kiểm Chứng 2 Người Chơi KoTH: Tầm Nhìn Sạch Không Wallhack</strong><span>Kiểm thử trực tiếp 2 người chơi thật xác nhận không có hiệu ứng phát sáng xuyên tường gây lộ vị trí.</span></figcaption></figure><figure class="shot-card" data-cat="pvp"><a href="media/dialog_09_koth_contested_2p.png" onclick="openLightbox(event, this)" data-title="58. Kiểm Chứng 2 Người Chơi Tranh Đài Trung Tâm Trực Tiếp" data-cap="Hai người chơi tranh chấp trực tiếp trên Đài Trung Tâm, kiểm chứng đẩy bật đài, tính điểm và nhặt Cầu Sức Mạnh."><img src="media/dialog_09_koth_contested_2p.png" alt="58. Kiểm Chứng 2 Người Chơi Tranh Đài Trung Tâm Trực Tiếp" loading="lazy"></a><figcaption><strong>58. Kiểm Chứng 2 Người Chơi Tranh Đài Trung Tâm Trực Tiếp</strong><span>Hai người chơi tranh chấp trực tiếp trên Đài Trung Tâm, kiểm chứng đẩy bật đài, tính điểm và nhặt Cầu Sức Mạnh.</span></figcaption></figure><figure class="shot-card" data-cat="gameplay"><a href="media/shot_boss_fight_3d.png" onclick="openLightbox(event, this)" data-title="59. Giao Tranh Đại Boss 3D Gọn Tầm Nhìn &amp; VFX Kỹ Năng Thẻ" data-cap="Đại Boss 3D ModelEngine kích thước chuẩn không che màn hình, phối hợp hiệu ứng VFX Sét, Lửa, Độc và Sóng Nước."><img src="media/shot_boss_fight_3d.png" alt="59. Giao Tranh Đại Boss 3D Gọn Tầm Nhìn &amp; VFX Kỹ Năng Thẻ" loading="lazy"></a><figcaption><strong>59. Giao Tranh Đại Boss 3D Gọn Tầm Nhìn &amp; VFX Kỹ Năng Thẻ</strong><span>Đại Boss 3D ModelEngine kích thước chuẩn không che màn hình, phối hợp hiệu ứng VFX Sét, Lửa, Độc và Sóng Nước.</span></figcaption></figure><figure class="shot-card" data-cat="gameplay"><a href="media/shot_hexocrates_live_roll.png" onclick="openLightbox(event, this)" data-title="60. Quay Rương 3D HexoCrates (Không Đè Scoreboard)" data-cap="Thanh quay trực tiếp mượt mà với icon 2D từng mảnh và tự động ẩn Scoreboard tránh che khuất."><img src="media/shot_hexocrates_live_roll.png" alt="60. Quay Rương 3D HexoCrates (Không Đè Scoreboard)" loading="lazy"></a><figcaption><strong>60. Quay Rương 3D HexoCrates (Không Đè Scoreboard)</strong><span>Thanh quay trực tiếp mượt mà với icon 2D từng mảnh và tự động ẩn Scoreboard tránh che khuất.</span></figcaption></figure><figure class="shot-card" data-cat="gameplay"><a href="media/shot_admin_live_editor.png" onclick="openLightbox(event, this)" data-title="61. Trình Chỉnh Sửa Cấu Hình Admin Trực Tiếp (/skytower admin)" data-cap="Chỉnh toàn bộ thông số Tháp, Kho Tích Lũy, PvP/Chiếm Đài, Chế Độ Giao Diện và lưu YAML trực tiếp trong game."><img src="media/shot_admin_live_editor.png" alt="61. Trình Chỉnh Sửa Cấu Hình Admin Trực Tiếp (/skytower admin)" loading="lazy"></a><figcaption><strong>61. Trình Chỉnh Sửa Cấu Hình Admin Trực Tiếp (/skytower admin)</strong><span>Chỉnh toàn bộ thông số Tháp, Kho Tích Lũy, PvP/Chiếm Đài, Chế Độ Giao Diện và lưu YAML trực tiếp trong game.</span></figcaption></figure><figure class="shot-card" data-cat="gameplay"><a href="media/shot_06_pets_f5_showcase.png" onclick="openLightbox(event, this)" data-title="62. Finale F5: 5 Pet Head 3D, Vũ Khí Tiến Hóa &amp; Cổng Xoay Khổng Lồ" data-cap="Góc nhìn F5 ngay trước Cổng Xoay 23x23 cùng đội hình 5 Pet Head 3D tùy biến bay quanh vai."><img src="media/shot_06_pets_f5_showcase.png" alt="62. Finale F5: 5 Pet Head 3D, Vũ Khí Tiến Hóa &amp; Cổng Xoay Khổng Lồ" loading="lazy"></a><figcaption><strong>62. Finale F5: 5 Pet Head 3D, Vũ Khí Tiến Hóa &amp; Cổng Xoay Khổng Lồ</strong><span>Góc nhìn F5 ngay trước Cổng Xoay 23x23 cùng đội hình 5 Pet Head 3D tùy biến bay quanh vai.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_01_first_join.png" onclick="openLightbox(event, this)" data-title="63. Tân Thủ S1: Vào Game Lần Đầu, Lộ Trình 4 Bước &amp; Tia Sáng Dẫn Đường" data-cap="Tân thủ nhận sẵn Kiếm Chính Ô 1, Ô 9 Menu Chơi Nhanh, bảng điểm TAB gọn và tia sáng xanh dẫn thẳng tới Đại Sứ."><img src="media/playtest_01_first_join.png" alt="63. Tân Thủ S1: Vào Game Lần Đầu, Lộ Trình 4 Bước &amp; Tia Sáng Dẫn Đường" loading="lazy"></a><figcaption><strong>63. Tân Thủ S1: Vào Game Lần Đầu, Lộ Trình 4 Bước &amp; Tia Sáng Dẫn Đường</strong><span>Tân thủ nhận sẵn Kiếm Chính Ô 1, Ô 9 Menu Chơi Nhanh, bảng điểm TAB gọn và tia sáng xanh dẫn thẳng tới Đại Sứ.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_02_master_menu.png" onclick="openLightbox(event, this)" data-title="64. Tân Thủ S1b: Menu Chơi Nhanh 54 Ô Với Nút Việc Nên Làm Ngay" data-cap="Ô 4 tự động chỉ đúng bước tiếp theo cần làm; Ô 47 mở Bảng Xếp Hạng; toàn bộ 4 bước sắp xếp thành từng hàng trực quan."><img src="media/playtest_02_master_menu.png" alt="64. Tân Thủ S1b: Menu Chơi Nhanh 54 Ô Với Nút Việc Nên Làm Ngay" loading="lazy"></a><figcaption><strong>64. Tân Thủ S1b: Menu Chơi Nhanh 54 Ô Với Nút Việc Nên Làm Ngay</strong><span>Ô 4 tự động chỉ đúng bước tiếp theo cần làm; Ô 47 mở Bảng Xếp Hạng; toàn bộ 4 bước sắp xếp thành từng hàng trực quan.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_03_npc_guide_tutorial.png" onclick="openLightbox(event, this)" data-title="65. Tân Thủ S3: Bấm Chuột Phải Đại Sứ Hoàn Thành Bước 1" data-cap="Chuột phải vào Đại Sứ Hướng Dẫn hoàn tất ngay Bước 1 và mở bảng Hướng Dẫn 7 Bước không bị Cổng Tháp cướp tương tác."><img src="media/playtest_03_npc_guide_tutorial.png" alt="65. Tân Thủ S3: Bấm Chuột Phải Đại Sứ Hoàn Thành Bước 1" loading="lazy"></a><figcaption><strong>65. Tân Thủ S3: Bấm Chuột Phải Đại Sứ Hoàn Thành Bước 1</strong><span>Chuột phải vào Đại Sứ Hướng Dẫn hoàn tất ngay Bước 1 và mở bảng Hướng Dẫn 7 Bước không bị Cổng Tháp cướp tương tác.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_04_skyblock_island.png" onclick="openLightbox(event, this)" data-title="66. Tân Thủ S4: Tạo Đảo Không Cần Nhớ Lệnh &amp; Cứu Rơi Vực 0% Mất Đồ" data-cap="Bấm nút về Đảo tự tạo đảo có sẵn ruộng lúa chín, Cuốc Nông Trang và tự gieo lại mầm mới sau mỗi lần thu hoạch."><img src="media/playtest_04_skyblock_island.png" alt="66. Tân Thủ S4: Tạo Đảo Không Cần Nhớ Lệnh &amp; Cứu Rơi Vực 0% Mất Đồ" loading="lazy"></a><figcaption><strong>66. Tân Thủ S4: Tạo Đảo Không Cần Nhớ Lệnh &amp; Cứu Rơi Vực 0% Mất Đồ</strong><span>Bấm nút về Đảo tự tạo đảo có sẵn ruộng lúa chín, Cuốc Nông Trang và tự gieo lại mầm mới sau mỗi lần thu hoạch.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_05_nongsan_gui.png" onclick="openLightbox(event, this)" data-title="67. Tân Thủ S5a: Mở /nongsan Bán Cây Lấy Xu Trên Đảo" data-cap="Bảng điểm Đảo Nông Trang gọn gàng (Kho tích lũy: 0/20 giờ), prefix Đảo Nông Trang sạch không dư dấu cách."><img src="media/playtest_05_nongsan_gui.png" alt="67. Tân Thủ S5a: Mở /nongsan Bán Cây Lấy Xu Trên Đảo" loading="lazy"></a><figcaption><strong>67. Tân Thủ S5a: Mở /nongsan Bán Cây Lấy Xu Trên Đảo</strong><span>Bảng điểm Đảo Nông Trang gọn gàng (Kho tích lũy: 0/20 giờ), prefix Đảo Nông Trang sạch không dư dấu cách.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_06_muakey_gui.png" onclick="openLightbox(event, this)" data-title="68. Tân Thủ S5b: Mua Chìa Khóa Ảo Tại /muakey" data-cap="Mua x1 / x5 Chìa Khóa ảo không tốn ô túi đồ, hiện nút bay thẳng tới Khu 4 Rương Đông Spawn."><img src="media/playtest_06_muakey_gui.png" alt="68. Tân Thủ S5b: Mua Chìa Khóa Ảo Tại /muakey" loading="lazy"></a><figcaption><strong>68. Tân Thủ S5b: Mua Chìa Khóa Ảo Tại /muakey</strong><span>Mua x1 / x5 Chìa Khóa ảo không tốn ô túi đồ, hiện nút bay thẳng tới Khu 4 Rương Đông Spawn.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_07_physical_crate.png" onclick="openLightbox(event, this)" data-title="69. Tân Thủ S6a: Bấm Trực Tiếp Rương Vật Lý Phía Đông Spawn" data-cap="Bấm chuột phải trực tiếp vào bệ Ender Chest mở HexoCrates; chuột trái xem trước toàn bộ danh sách quà."><img src="media/playtest_07_physical_crate.png" alt="69. Tân Thủ S6a: Bấm Trực Tiếp Rương Vật Lý Phía Đông Spawn" loading="lazy"></a><figcaption><strong>69. Tân Thủ S6a: Bấm Trực Tiếp Rương Vật Lý Phía Đông Spawn</strong><span>Bấm chuột phải trực tiếp vào bệ Ender Chest mở HexoCrates; chuột trái xem trước toàn bộ danh sách quà.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_08_tuimanh_5of5.png" onclick="openLightbox(event, this)" data-title="70. Tân Thủ S6b: Ghép Mảnh 5/5 Trong /tuimanh &amp; Tự Khảm Ngọc" data-cap="Bấm vào mảnh đủ 5/5 để ghép thành Ngọc/Pet/Bùa và tự động gắn vào ô trống đầu tiên cho người mới."><img src="media/playtest_08_tuimanh_5of5.png" alt="70. Tân Thủ S6b: Ghép Mảnh 5/5 Trong /tuimanh &amp; Tự Khảm Ngọc" loading="lazy"></a><figcaption><strong>70. Tân Thủ S6b: Ghép Mảnh 5/5 Trong /tuimanh &amp; Tự Khảm Ngọc</strong><span>Bấm vào mảnh đủ 5/5 để ghép thành Ngọc/Pet/Bùa và tự động gắn vào ô trống đầu tiên cho người mới.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_09_pet_gui.png" onclick="openLightbox(event, this)" data-title="71. Tân Thủ S7a: Giao Diện 5 Ô Linh Thú (/pet)" data-cap="Hiển thị rõ ô đã mở, ô khóa theo Tầng và nút chuyển nhanh sang Kho Pet, Đài Dung Hợp, Túi Mảnh."><img src="media/playtest_09_pet_gui.png" alt="71. Tân Thủ S7a: Giao Diện 5 Ô Linh Thú (/pet)" loading="lazy"></a><figcaption><strong>71. Tân Thủ S7a: Giao Diện 5 Ô Linh Thú (/pet)</strong><span>Hiển thị rõ ô đã mở, ô khóa theo Tầng và nút chuyển nhanh sang Kho Pet, Đài Dung Hợp, Túi Mảnh.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_10_vukhi_gui.png" onclick="openLightbox(event, this)" data-title="72. Tân Thủ S7b: Giao Diện Vũ Khí Cố Định &amp; Khóa Chống Vứt Phím Q" data-cap="Kiếm Chính khóa cố định Ô 1 không thể ném bằng phím Q; xem trước 3 trang lore ngay trong /vukhi."><img src="media/playtest_10_vukhi_gui.png" alt="72. Tân Thủ S7b: Giao Diện Vũ Khí Cố Định &amp; Khóa Chống Vứt Phím Q" loading="lazy"></a><figcaption><strong>72. Tân Thủ S7b: Giao Diện Vũ Khí Cố Định &amp; Khóa Chống Vứt Phím Q</strong><span>Kiếm Chính khóa cố định Ô 1 không thể ném bằng phím Q; xem trước 3 trang lore ngay trong /vukhi.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_11_origin_gate_dialog.png" onclick="openLightbox(event, this)" data-title="73. Tân Thủ S8a: Bước Vào Cổng Xoay Khởi Nguyên Mở Bảng Chọn Tầng" data-cap="Đi thẳng vào Cổng Xoay 23x23 mở ngay Native Dialog chọn tầng đã mở khóa để vào Tầng 1."><img src="media/playtest_11_origin_gate_dialog.png" alt="73. Tân Thủ S8a: Bước Vào Cổng Xoay Khởi Nguyên Mở Bảng Chọn Tầng" loading="lazy"></a><figcaption><strong>73. Tân Thủ S8a: Bước Vào Cổng Xoay Khởi Nguyên Mở Bảng Chọn Tầng</strong><span>Đi thẳng vào Cổng Xoay 23x23 mở ngay Native Dialog chọn tầng đã mở khóa để vào Tầng 1.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_12_card_draft.png" onclick="openLightbox(event, this)" data-title="74. Tân Thủ S8b: Lên Cấp Tháp &amp; Mở Chọn 3 Thẻ Kỹ Năng Trong Hầm Ngục" data-cap="Chém quái Tầng 1 lên Cấp 2 tự hiện nút chọn thẻ, mở 3 thẻ Tarot với chỉ số tô màu dễ hiểu."><img src="media/playtest_12_card_draft.png" alt="74. Tân Thủ S8b: Lên Cấp Tháp &amp; Mở Chọn 3 Thẻ Kỹ Năng Trong Hầm Ngục" loading="lazy"></a><figcaption><strong>74. Tân Thủ S8b: Lên Cấp Tháp &amp; Mở Chọn 3 Thẻ Kỹ Năng Trong Hầm Ngục</strong><span>Chém quái Tầng 1 lên Cấp 2 tự hiện nút chọn thẻ, mở 3 thẻ Tarot với chỉ số tô màu dễ hiểu.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_13_portal_locked_chat.png" onclick="openLightbox(event, this)" data-title="75. Tân Thủ S9: Kiểm Tra 4 Điều Kiện Cổng Cuối &amp; ActionBar Shift+Phải Ô 9" data-cap="Bước vào Cổng Tầng 2 khi chưa đủ điều kiện hiện danh sách [ĐẠT]/[CHƯA] 4 mục, ActionBar hiện gợi ý Shift+Phải Ô 9 mở Chọn Thẻ."><img src="media/playtest_13_portal_locked_chat.png" alt="75. Tân Thủ S9: Kiểm Tra 4 Điều Kiện Cổng Cuối &amp; ActionBar Shift+Phải Ô 9" loading="lazy"></a><figcaption><strong>75. Tân Thủ S9: Kiểm Tra 4 Điều Kiện Cổng Cuối &amp; ActionBar Shift+Phải Ô 9</strong><span>Bước vào Cổng Tầng 2 khi chưa đủ điều kiện hiện danh sách [ĐẠT]/[CHƯA] 4 mục, ActionBar hiện gợi ý Shift+Phải Ô 9 mở Chọn Thẻ.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_14_koth_gui.png" onclick="openLightbox(event, this)" data-title="76. Tân Thủ S12: Mở Bảng Chiếm Đài &amp; Chuyển Nhanh Lôi Đài 1v1" data-cap="Người chơi thường (không OP) mở được trọn vẹn /koth xem lịch giờ VN, bản đồ và nhảy nhanh sang /1v1."><img src="media/playtest_14_koth_gui.png" alt="76. Tân Thủ S12: Mở Bảng Chiếm Đài &amp; Chuyển Nhanh Lôi Đài 1v1" loading="lazy"></a><figcaption><strong>76. Tân Thủ S12: Mở Bảng Chiếm Đài &amp; Chuyển Nhanh Lôi Đài 1v1</strong><span>Người chơi thường (không OP) mở được trọn vẹn /koth xem lịch giờ VN, bản đồ và nhảy nhanh sang /1v1.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_15_tower_hub_spawn_btn.png" onclick="openLightbox(event, this)" data-title="77. Tân Thủ S10: Trung Tâm Tháp /thap &amp; Nút Về Đại Sảnh Spawn" data-cap="Tích hợp nút Về Đại Sảnh Spawn ở góc phải dưới để tân thủ luôn có đường quay về an toàn."><img src="media/playtest_15_tower_hub_spawn_btn.png" alt="77. Tân Thủ S10: Trung Tâm Tháp /thap &amp; Nút Về Đại Sảnh Spawn" loading="lazy"></a><figcaption><strong>77. Tân Thủ S10: Trung Tâm Tháp /thap &amp; Nút Về Đại Sảnh Spawn</strong><span>Tích hợp nút Về Đại Sảnh Spawn ở góc phải dưới để tân thủ luôn có đường quay về an toàn.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_16_nguyenlieu_smartfold.png" onclick="openLightbox(event, this)" data-title="78. Tân Thủ S11: Nút Gộp Thông Minh Trong /nguyenlieu" data-cap="Tự động gộp đá dư lên bậc cao mà vẫn chừa đủ 64/64/32/16/4 viên để ghép bộ đổi Chìa Khóa."><img src="media/playtest_16_nguyenlieu_smartfold.png" alt="78. Tân Thủ S11: Nút Gộp Thông Minh Trong /nguyenlieu" loading="lazy"></a><figcaption><strong>78. Tân Thủ S11: Nút Gộp Thông Minh Trong /nguyenlieu</strong><span>Tự động gộp đá dư lên bậc cao mà vẫn chừa đủ 64/64/32/16/4 viên để ghép bộ đổi Chìa Khóa.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_17_master_menu_19sys.png" onclick="openLightbox(event, this)" data-title="79. Tân Thủ S14: Menu Tổng 54 Ô Toàn Diện Mọi Tính Năng" data-cap="Đầy đủ 4 bước cốt lõi, Tổ Đội, Chiếm Đài, 1v1, Bảng Xếp Hạng, Tải Gói Hình Ảnh và chuyển Chế Độ Giao Diện."><img src="media/playtest_17_master_menu_19sys.png" alt="79. Tân Thủ S14: Menu Tổng 54 Ô Toàn Diện Mọi Tính Năng" loading="lazy"></a><figcaption><strong>79. Tân Thủ S14: Menu Tổng 54 Ô Toàn Diện Mọi Tính Năng</strong><span>Đầy đủ 4 bước cốt lõi, Tổ Đội, Chiếm Đài, 1v1, Bảng Xếp Hạng, Tải Gói Hình Ảnh và chuyển Chế Độ Giao Diện.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_18_live_koth_arena.png" onclick="openLightbox(event, this)" data-title="80. Tân Thủ S16: Chiến Đấu Trực Tiếp Trong Đấu Trường Chiếm Đài" data-cap="Tham chiến thực tế trong đấu trường KoTH kèm sự kiện phụ và dọn sạch trạng thái khi về /spawn."><img src="media/playtest_18_live_koth_arena.png" alt="80. Tân Thủ S16: Chiến Đấu Trực Tiếp Trong Đấu Trường Chiếm Đài" loading="lazy"></a><figcaption><strong>80. Tân Thủ S16: Chiến Đấu Trực Tiếp Trong Đấu Trường Chiếm Đài</strong><span>Tham chiến thực tế trong đấu trường KoTH kèm sự kiện phụ và dọn sạch trạng thái khi về /spawn.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_19_weapon_equipped_state.png" onclick="openLightbox(event, this)" data-title="81. Tân Thủ S19: Trạng Thái Kiếm Chính Đã Gắn Ngọc &amp; Ghép Cấp" data-cap="Kiểm chứng trạng thái đầy đủ sau khi khảm và nâng cấp Ngọc trực tiếp trên Vũ Khí Linh Hồn."><img src="media/playtest_19_weapon_equipped_state.png" alt="81. Tân Thủ S19: Trạng Thái Kiếm Chính Đã Gắn Ngọc &amp; Ghép Cấp" loading="lazy"></a><figcaption><strong>81. Tân Thủ S19: Trạng Thái Kiếm Chính Đã Gắn Ngọc &amp; Ghép Cấp</strong><span>Kiểm chứng trạng thái đầy đủ sau khi khảm và nâng cấp Ngọc trực tiếp trên Vũ Khí Linh Hồn.</span></figcaption></figure><figure class="shot-card" data-cat="playtest"><a href="media/playtest_20_party_gui_pass7.png" onclick="openLightbox(event, this)" data-title="82. Tân Thủ S20: Giao Diện Tổ Đội &amp; Khóa An Toàn Giải Tán (Shift+Nhấn)" data-cap="Bảo vệ giải tán tổ đội bằng thao tác Shift + Nhấn tránh bấm nhầm, có nút đóng và Hòm Thư thưởng rõ ràng."><img src="media/playtest_20_party_gui_pass7.png" alt="82. Tân Thủ S20: Giao Diện Tổ Đội &amp; Khóa An Toàn Giải Tán (Shift+Nhấn)" loading="lazy"></a><figcaption><strong>82. Tân Thủ S20: Giao Diện Tổ Đội &amp; Khóa An Toàn Giải Tán (Shift+Nhấn)</strong><span>Bảo vệ giải tán tổ đội bằng thao tác Shift + Nhấn tránh bấm nhầm, có nút đóng và Hòm Thư thưởng rõ ràng.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bản Xem Nhanh WebP (1.41 MB)</h2>
+      <div class="webp-row">
+        <img src="media/skytower_highlight.webp" alt="SkyTower 60 FPS Highlight">
+        <p class="sub">Bản xem nhanh 3 phân đoạn chính: Thánh Địa Spawn V11 & Cổng Xoay 23x23, 20 Tầng Hầm Ngục Độc Bản (Cổng Xoay Phòng Thánh 9x9) - 3 Thẻ Tarot Font Pixel Tiếng Việt 1:1 - Tổ Đội - KoTH 6 Map - 1v1, cùng Skyblock 3D - HexoCrates & 5 Pet Head 3D.</p>
+      </div>
+    </section>
+  </main>
+  <div id="lightbox" class="lightbox" onclick="if (event.target === this) closeLightbox();">
+    <div class="lb-panel">
+      <img id="lb-img" src="media/poster.png" alt="SkyTower Full Resolution Screenshot">
+      <div class="lb-foot">
+        <div>
+          <strong id="lb-title">SkyTower 1.21.11</strong>
+          <span id="lb-cap">Ảnh chụp thực tế trong game 1280x720 trên NVIDIA RTX 3060.</span>
+        </div>
+        <div class="actions">
+          <span id="lb-counter" class="btn" style="cursor:default;">1 / 82</span>
+          <button class="btn" type="button" onclick="stepLightbox(-1)">Trước</button>
+          <button class="btn" type="button" onclick="stepLightbox(1)">Tiếp</button>
+          <a id="lb-open" class="btn" href="media/poster.png" target="_blank" rel="noopener">Mở Ảnh Gốc</a>
+          <button class="btn primary" type="button" onclick="closeLightbox()">Đóng [Esc]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function seekTo(sec) {
+      var v = document.getElementById("player");
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(function() {});
+      v.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function filterShots(cat, btn) {
+      var btns = document.querySelectorAll(".filter-btn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      var cards = document.querySelectorAll(".shot-card");
+      for (var j = 0; j < cards.length; j++) {
+        var c = cards[j].getAttribute("data-cat");
+        if (cat === "all" || c === cat) cards[j].classList.remove("hidden");
+        else cards[j].classList.add("hidden");
+      }
+    }
+    var lbItems = [];
+    var lbIndex = 0;
+    function getVisibleLinks() {
+      var cards = document.querySelectorAll(".shot-card:not(.hidden) a");
+      var list = [];
+      for (var i = 0; i < cards.length; i++) list.push(cards[i]);
+      return list;
+    }
+    function renderLightbox() {
+      if (!lbItems.length) return;
+      var linkEl = lbItems[lbIndex];
+      var href = linkEl.getAttribute("href");
+      document.getElementById("lb-img").src = href;
+      document.getElementById("lb-open").href = href;
+      document.getElementById("lb-title").textContent = linkEl.getAttribute("data-title") || "";
+      document.getElementById("lb-cap").textContent = linkEl.getAttribute("data-cap") || "";
+      var ctr = document.getElementById("lb-counter");
+      if (ctr) ctr.textContent = (lbIndex + 1) + " / " + lbItems.length;
+    }
+    function openLightbox(ev, linkEl) {
+      if (ev) ev.preventDefault();
+      lbItems = getVisibleLinks();
+      lbIndex = lbItems.indexOf(linkEl);
+      if (lbIndex < 0) lbIndex = 0;
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function stepLightbox(delta) {
+      if (!lbItems.length) return;
+      lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+      renderLightbox();
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", function(e) {
+      var lb = document.getElementById("lightbox");
+      if (!lb || !lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+    });
+  </script>
+</body>
+</html>
